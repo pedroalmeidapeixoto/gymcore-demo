@@ -1,4 +1,4 @@
-name: CI and Pages
+name: CI
 
 on:
   push:
@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   test:
-    name: Static checks + Playwright (desktop and mobile)
+    name: Static checks, Playwright (desktop and mobile) and build
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -24,6 +24,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - run: npm run build
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -33,27 +34,3 @@ jobs:
             test-results/
           retention-days: 7
 
-  deploy:
-    name: Deploy to GitHub Pages
-    needs: test
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: Collect the site (only what visitors need)
-        run: |
-          mkdir _site
-          cp -r index.html css js _site/
-          touch _site/.nojekyll
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - id: deployment
-        uses: actions/deploy-pages@v4

@@ -7,7 +7,7 @@ Repository release: the single-file prototype becomes a tested project.
 ### Added
 - Project split into `index.html` + `css/` + `js/` (same load and cascade order as the single file).
 - Static checks (`npm run check`) and Playwright suites: visitor journey, button crawler, layout, demo features and the offline bundle, on desktop and on a phone viewport.
-- CI pipeline that runs everything on each push and deploys `main` to GitHub Pages.
+- CI pipeline that runs every check on each push, and Vercel config that publishes only the site files.
 - `npm run bundle`: single self-contained HTML (`dist/gymcore-demo.html`) as an offline fallback.
 
 ### Fixed

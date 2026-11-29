@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node scripts/serve.mjs",
     "check": "node scripts/check.mjs",
+    "build": "node scripts/build.mjs",
     "bundle": "node scripts/bundle.mjs",
     "test": "npm run check && playwright test",
     "test:desktop": "playwright test --project=desktop",

@@ -10,8 +10,6 @@ Clickable front-end demo of **GymCore**, a gym management platform. One sign-in,
 
 All data is fictional and lives in memory: nothing is saved and nothing leaves the browser.
 
-**Live demo:** https://pedroalmeidapeixoto.github.io/gymcore-demo/
-
 The backend (C# · .NET 10 · Clean Architecture · EF Core · PostgreSQL) lives in [pedroalmeidapeixoto/GymCore](https://github.com/pedroalmeidapeixoto/GymCore). This demo validates the screens and business rules from the functional requirements before the API integration.
 
 ## Built for presenting
@@ -21,7 +19,7 @@ The backend (C# · .NET 10 · Clean Architecture · EF Core · PostgreSQL) lives
 - **Phone-first**: on a real phone the trainer and student apps go full-screen and the admin sidebar becomes a hamburger menu. On a laptop the apps render inside a device frame with a side panel of missions.
 - **Kiosk mode** for the booth computer: after 2 idle minutes a 15-second countdown appears, then the demo resets for the next visitor. Turn it on in *Missões → Cenários e opções*, or open the page with `?quiosque`.
 - **Deep links**: `#admin`, `#personal` and `#aluno` open a persona directly (handy for QR codes and posters). The browser back button walks back through personas.
-- **QR code**: when served from GitHub Pages (or with `PUBLIC_URL` set in `js/demo.js`), the welcome screen shows a QR code so visitors can continue on their own phone.
+- **QR code**: when served from Vercel or GitHub Pages (or with `PUBLIC_URL` set in `js/demo.js`), the welcome screen shows a QR code so visitors can continue on their own phone.
 - **Scenario switch**: "Simular aluna inadimplente" puts Marina's account overdue, to show the effects on the app and at the turnstile.
 
 ## Run locally
@@ -57,9 +55,11 @@ npm run report       # open the last HTML report
 
 ## Deployment
 
-`.github/workflows/ci.yml` runs the whole suite on every push and pull request. Pushes to `main` that pass are published to GitHub Pages (only `index.html`, `css/` and `js/` are shipped).
+Hosted on **Vercel**, connected to this repository: every push to `main` is deployed. `vercel.json` runs `npm run build`, which copies only `index.html`, `css/` and `js/` into `_site/`, so tests and tooling are never published.
 
-One-time setup on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+`.github/workflows/ci.yml` runs the static checks and the whole Playwright suite on every push and pull request.
+
+On a `*.vercel.app` address the welcome screen shows a QR code to the demo automatically. With a custom domain, set `PUBLIC_URL` in `js/demo.js`.
 
 ## Project structure
 
