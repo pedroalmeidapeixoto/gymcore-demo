@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GymCore — Demo interativa</title>
+<meta name="description" content="GymCore: plataforma de gestão de academias. Demonstração navegável com as visões de Administrador, Personal Trainer e Aluno.">
+<meta name="theme-color" content="#17133F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="GymCore — Demo interativa">
+<meta property="og:description" content="Navegue pelo sistema como Administrador, Personal Trainer ou Aluno.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23C8F031'/%3E%3Cpath d='M9 11v10M23 11v10M5.5 13.5v5M26.5 13.5v5M9 16h14' stroke='%2314112E' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/overlays.css">
+<link rel="stylesheet" href="css/mobile.css">
+<link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+
+<header id="harness">
+  <button class="h-brand" id="h-home" aria-label="Voltar para a tela inicial"><span class="mark"><i data-icon="dumbbell"></i></span><span class="h-name">GymCore</span><span class="h-tag">Demo</span></button>
+  <div class="h-switch-wrap">
+    <span class="h-cap">Ver como</span>
+    <div class="h-switch" role="group" aria-label="Ver o sistema como">
+      <button data-persona="admin" aria-pressed="false"><i data-icon="shield" class="sm"></i><span class="full">Administrador</span><span class="short">Admin</span></button>
+      <button data-persona="personal" aria-pressed="false"><i data-icon="dumbbell" class="sm"></i><span class="full">Personal Trainer</span><span class="short">Personal</span></button>
+      <button data-persona="aluno" aria-pressed="false"><i data-icon="user" class="sm"></i><span class="full">Aluno</span><span class="short">Aluno</span></button>
+    </div>
+  </div>
+  <div class="h-actions">
+    <button class="h-btn" id="h-missions" aria-haspopup="dialog" aria-label="Missões da demo" title="Missões da demo"><i data-icon="target"></i><span class="lbl">Missões</span><span class="h-badge" id="h-mission-count">0/15</span></button>
+    <button class="h-btn icon-only" id="h-theme" aria-label="Alternar tema claro ou escuro" title="Tema claro/escuro"><i data-icon="moon"></i></button>
+    <button class="h-btn icon-only" id="h-reset" aria-label="Reiniciar a demonstração" title="Reiniciar a demonstração"><i data-icon="refresh"></i></button>
+  </div>
+</header>
+
+<div id="toast-wrap" aria-live="polite"></div>
+
+<!-- ================================================================ ADMIN ================================================================ -->
+<!-- ================================================================ BOAS-VINDAS ================================================================ -->
+<section class="persona-view active" id="view-inicio" aria-label="Apresentação do GymCore">
+  <div class="wl">
+    <div class="wl-hero">
+      <div>
+        <span class="wl-eyebrow"><span class="live-dot"></span>Demo interativa · navegue à vontade</span>
+        <h1>A academia inteira em <em>um só sistema.</em></h1>
+        <p class="lead">O GymCore conecta quem administra, quem treina e quem é treinado: matrículas, pagamentos, treinos, avaliações físicas e check-in no mesmo lugar, com cada pessoa vendo só o que o seu papel permite.</p>
+        <div class="wl-stats">
+          <div><b>3</b><span>perfis de acesso</span></div>
+          <div><b>30+</b><span>telas navegáveis</span></div>
+          <div><b>85</b><span>requisitos documentados</span></div>
+          <div><b>0</b><span>instalação</span></div>
+        </div>
+      </div>
+      <div class="wl-quick">
+        <h2>Comece por aqui</h2>
+        <div class="q-sub">Toque num perfil e entre direto, já logado com uma conta de demonstração.</div>
+        <button class="q-btn" data-enter="admin"><span class="q-ico"><i data-icon="shield"></i></span><span><b>Administrador</b><small>Painel web da academia</small></span><i data-icon="arrowR" class="q-go"></i></button>
+        <button class="q-btn" data-enter="personal"><span class="q-ico"><i data-icon="dumbbell"></i></span><span><b>Personal Trainer</b><small>App de treinos e avaliações</small></span><i data-icon="arrowR" class="q-go"></i></button>
+        <button class="q-btn" data-enter="aluno"><span class="q-ico"><i data-icon="user"></i></span><span><b>Aluno</b><small>App do aluno</small></span><i data-icon="arrowR" class="q-go"></i></button>
+      </div>
+    </div>
+
+    <section aria-labelledby="wl-perfis">
+      <div class="wl-section-head"><div><div class="kicker">Três visões, um login</div><h2 id="wl-perfis">O que cada perfil pode fazer</h2><p>O sistema decide o que mostrar pelo papel da conta. Escolha um e explore: tudo é clicável e responde como o sistema real.</p></div></div>
+      <div class="pc-grid">
+        <button class="pc-card" data-enter="admin">
+          <div class="pc-top"><span class="pc-ico"><i data-icon="shield"></i></span><span class="chip">Painel web</span></div>
+          <h3>Administrador</h3>
+          <p>Carla gerencia a unidade Centro: pessoas, vendas, financeiro e operação.</p>
+          <ul><li><i data-icon="check"></i>Dashboard ao vivo com assistente de IA</li><li><i data-icon="check"></i>Alunos, matrículas e pagamentos com Pix</li><li><i data-icon="check"></i>Funil de vendas, aulas e catraca</li></ul>
+          <span class="pc-cta">Explorar como Administrador<i data-icon="arrowR" class="sm"></i></span>
+        </button>
+        <button class="pc-card lime" data-enter="personal">
+          <div class="pc-top"><span class="pc-ico"><i data-icon="dumbbell"></i></span><span class="chip">App mobile</span></div>
+          <h3>Personal Trainer</h3>
+          <p>Rafael acompanha só os alunos vinculados a ele, do celular.</p>
+          <ul><li><i data-icon="check"></i>Prescrição de treino com sugestão de IA</li><li><i data-icon="check"></i>Avaliação física com cálculo de IMC</li><li><i data-icon="check"></i>Metas com progresso automático</li></ul>
+          <span class="pc-cta">Explorar como Personal<i data-icon="arrowR" class="sm"></i></span>
+        </button>
+        <button class="pc-card heat" data-enter="aluno">
+          <div class="pc-top"><span class="pc-ico"><i data-icon="user"></i></span><span class="chip">App mobile</span></div>
+          <h3>Aluno</h3>
+          <p>Marina treina, reserva aulas e cuida da conta pelo app.</p>
+          <ul><li><i data-icon="check"></i>Check-in, treino do dia e sequência</li><li><i data-icon="check"></i>Reserva de aulas e lista de espera</li><li><i data-icon="check"></i>Evolução, pagamento e clube de pontos</li></ul>
+          <span class="pc-cta">Explorar como Aluno<i data-icon="arrowR" class="sm"></i></span>
+        </button>
+      </div>
+    </section>
+
+    <section aria-labelledby="wl-como">
+      <div class="wl-section-head"><div><div class="kicker">Roteiro</div><h2 id="wl-como">Como aproveitar a demo</h2></div></div>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><div><b>Escolha um perfil</b><span>Use os botões acima ou troque a qualquer momento pelo seletor no topo da tela.</span></div></div>
+        <div class="step"><span class="n">2</span><div><b>Cumpra as missões</b><span>O botão <b style="display:inline;font-family:inherit;font-size:inherit;">Missões</b> sugere o que testar em cada perfil e marca o que você já fez.</span></div></div>
+        <div class="step"><span class="n">3</span><div><b>Mexa sem medo</b><span>Os dados são fictícios e nada é salvo. O botão de reiniciar volta tudo ao começo.</span></div></div>
+      </div>
+    </section>
+
+    <div class="wl-qr" id="wl-qr">
+      <div class="qr-box" id="wl-qr-box" aria-hidden="true"></div>
+      <div><div class="kicker" style="color:var(--accent);">Leve no bolso</div><h3>Abra no seu celular</h3><p>Aponte a câmera para o código e navegue pelos apps do Personal e do Aluno na tela do seu próprio celular.</p><div class="qr-url" id="wl-qr-url"></div></div>
+    </div>
+
+    <section aria-labelledby="wl-sobre">
+      <div class="wl-section-head"><div><div class="kicker">Por trás do protótipo</div><h2 id="wl-sobre">Como o GymCore é construído</h2></div></div>
+      <div class="about">
+        <div class="card">
+          <p>Este protótipo navegável valida as telas e as regras de negócio antes da integração com a API. Ele segue os requisitos funcionais e as user stories documentados: CPF mascarado, um vínculo por aluno e personal, matrícula ativa única, histórico de avaliações que nunca é sobrescrito e auditoria somente leitura.</p>
+          <p>O backend está sendo escrito em C# com Clean Architecture: o domínio não depende de nada, e banco de dados e API ficam nas bordas. Módulos marcados com <span class="scope-dot" style="vertical-align:middle;"></span> no painel são expansões propostas, além do escopo da primeira versão.</p>
+          <div class="stack-chips"><span>C# · .NET 10</span><span>ASP.NET Core Web API</span><span>Clean Architecture</span><span>Entity Framework Core</span><span>PostgreSQL</span><span>xUnit</span><span>OpenAPI</span><span>85 RFs · 22 user stories</span></div>
+        </div>
+        <div class="card">
+          <h3>Camadas da solução</h3>
+          <div class="card-sub" style="margin-bottom:0;">As dependências sempre apontam para o domínio</div>
+          <div class="arch">
+            <div class="arch-layer l1">GymCore.Api<small>endpoints REST, autenticação</small></div>
+            <div class="arch-layer l2">GymCore.Infrastructure<small>EF Core, PostgreSQL, repositórios</small></div>
+            <div class="arch-layer">GymCore.Application<small>serviços e casos de uso</small></div>
+            <div class="arch-layer l4">GymCore.Domain<small>entidades e regras de negócio</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wl-foot"><span>Desenvolvido por <b>Pedro Henrique de Almeida Peixoto</b></span><span>Dados fictícios · nada é salvo · funciona no computador e no celular</span></div>
+  </div>
+</section>
+
+<section class="persona-view logged-out" id="view-admin">
+  <div class="login-shell login-page" id="login-admin"></div>
+
+  <div id="admin-app">
+    <div class="sb-scrim" id="sb-scrim"></div>
+    <aside id="admin-sidebar" aria-label="Menu principal">
+      <div class="sb-brand">
+        <div class="mark"><i data-icon="dumbbell"></i></div>
+        <div class="name">GymCore<span>Painel da academia</span></div>
+      </div>
+      <nav class="sb-nav" id="admin-nav">
+        <div class="sb-group-label">Visão geral</div>
+        <button class="sb-item" data-page="dashboard" title="Dashboard" aria-current="page"><i data-icon="home"></i><span class="lbl">Dashboard</span></button>
+        <div class="sb-group-label">Pessoas</div>
+        <button class="sb-item" data-page="alunos" title="Alunos"><i data-icon="users"></i><span class="lbl">Alunos</span><span class="count" id="nav-count-alunos"></span></button>
+        <button class="sb-item" data-page="personais" title="Personal Trainers"><i data-icon="user"></i><span class="lbl">Personal Trainers</span><span class="count" id="nav-count-personais"></span></button>
+        <button class="sb-item" data-page="vinculos" title="Vínculos"><i data-icon="link"></i><span class="lbl">Vínculos</span></button>
+        <div class="sb-group-label">Comercial</div>
+        <button class="sb-item" data-page="funil" title="Funil de vendas"><i data-icon="funnel"></i><span class="lbl">Funil de vendas</span><span class="scope-dot" title="Módulo de expansão (roadmap)"></span></button>
+        <div class="sb-group-label">Operação</div>
+        <button class="sb-item" data-page="aulas" title="Aulas"><i data-icon="calendar"></i><span class="lbl">Aulas</span><span class="scope-dot" title="Módulo de expansão (roadmap)"></span></button>
+        <button class="sb-item" data-page="acesso" title="Controle de acesso"><i data-icon="door"></i><span class="lbl">Controle de acesso</span><span class="scope-dot" title="Módulo de expansão (roadmap)"></span></button>
+        <button class="sb-item" data-page="retencao" title="Retenção"><i data-icon="pulse"></i><span class="lbl">Retenção</span><span class="count" id="nav-count-ret"></span><span class="scope-dot" title="Módulo de expansão (roadmap)"></span></button>
+        <div class="sb-group-label">Financeiro</div>
+        <button class="sb-item" data-page="planos" title="Planos"><i data-icon="tag"></i><span class="lbl">Planos</span></button>
+        <button class="sb-item" data-page="matriculas" title="Matrículas"><i data-icon="doc"></i><span class="lbl">Matrículas</span></button>
+        <button class="sb-item" data-page="pagamentos" title="Pagamentos"><i data-icon="card"></i><span class="lbl">Pagamentos</span><span class="count" id="nav-count-pag"></span></button>
+        <button class="sb-item" data-page="caixa" title="Caixa e estoque"><i data-icon="cash"></i><span class="lbl">Caixa e estoque</span><span class="scope-dot" title="Módulo de expansão (roadmap)"></span></button>
+        <div class="sb-group-label">Relacionamento</div>
+        <button class="sb-item" data-page="comunicacao" title="Comunicação"><i data-icon="megaphone"></i><span class="lbl">Comunicação</span><span class="scope-dot" title="Módulo de expansão (roadmap)"></span></button>
+        <button class="sb-item" data-page="recompensas" title="Recompensas"><i data-icon="gift"></i><span class="lbl">Recompensas</span><span class="scope-dot" title="Módulo de expansão (roadmap)"></span></button>
+        <div class="sb-group-label">Catálogos</div>
+        <button class="sb-item" data-page="exercicios" title="Exercícios"><i data-icon="list"></i><span class="lbl">Exercícios</span></button>
+        <button class="sb-item" data-page="modalidades" title="Modalidades"><i data-icon="grid"></i><span class="lbl">Modalidades</span></button>
+        <div class="sb-group-label">Gestão</div>
+        <button class="sb-item" data-page="relatorios" title="Relatórios"><i data-icon="bars"></i><span class="lbl">Relatórios</span><span class="scope-dot" title="Módulo de expansão (roadmap)"></span></button>
+        <button class="sb-item" data-page="rede" title="Rede e unidades"><i data-icon="building"></i><span class="lbl">Rede e unidades</span><span class="scope-dot" title="Módulo de expansão (roadmap)"></span></button>
+        <button class="sb-item" data-page="integracoes" title="Integrações"><i data-icon="plug"></i><span class="lbl">Integrações</span><span class="scope-dot" title="Módulo de expansão (roadmap)"></span></button>
+        <div class="sb-group-label">Sistema</div>
+        <button class="sb-item" data-page="historico" title="Histórico e auditoria"><i data-icon="shield"></i><span class="lbl">Histórico / Auditoria</span></button>
+        <div class="sb-legend"><span class="scope-dot"></span>Módulo de expansão (roadmap)</div>
+      </nav>
+      <div class="sb-foot">
+        <div class="avatar" aria-hidden="true">CA</div>
+        <div class="who"><b>Carla Andrade</b><span>Administradora</span></div>
+      </div>
+    </aside>
+
+    <div id="admin-main">
+      <header id="admin-topbar">
+        <button class="icon-btn sb-toggle" id="sb-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="admin-sidebar"><i data-icon="menu"></i></button>
+        <div class="search-wrap">
+          <i data-icon="search"></i>
+          <input type="search" id="admin-global-search" placeholder="Buscar aluno, personal, CPF ou CREF" aria-label="Busca global" autocomplete="off">
+          <div class="search-results" id="search-results" hidden></div>
+        </div>
+        <div class="topbar-spacer"></div>
+        <button class="unit-chip" onclick="setAdminPage('rede')" aria-label="Unidade atual: Centro. Abrir rede e unidades"><i data-icon="building" class="sm"></i>Unidade Centro</button>
+        <div class="pop-wrap">
+          <button class="icon-btn" id="admin-bell-btn" aria-label="Notificações" aria-haspopup="true" aria-expanded="false"><i data-icon="bell"></i><span class="notif-count" id="notif-count-admin" hidden>0</span></button>
+          <div class="pop" id="admin-notif-panel" hidden>
+            <div class="pop-head"><h4>Notificações</h4><button class="btn btn-ghost btn-sm" data-markall="admin">Marcar todas como lidas</button></div>
+            <div class="notif-list" id="notif-list-admin"></div>
+          </div>
+        </div>
+        <div class="pop-wrap">
+          <button class="icon-btn" id="user-menu-btn" aria-label="Menu da conta" aria-haspopup="true" aria-expanded="false" style="width:auto;padding:0 12px;gap:8px;"><span class="avatar-sm" style="width:26px;height:26px;font-size:12px;background:var(--accent);color:var(--on-accent);">CA</span><i data-icon="chevD" class="sm"></i></button>
+          <div class="pop menu" id="user-menu" hidden>
+            <div class="menu-who"><b>Carla Andrade</b><span>Administradora</span></div>
+            <button class="menu-item" onclick="logout('admin')"><i data-icon="logout"></i>Sair</button>
+          </div>
+        </div>
+      </header>
+
+      <main id="admin-content">
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="page-dashboard" aria-label="Dashboard">
+          <div class="hero" id="dash-hero"></div>
+          <div class="attention" id="attention-strip"></div>
+          <div class="kpi-grid" id="kpi-grid"></div>
+          <div class="grid-2">
+            <div class="card card-pad">
+              <h3>Receita mensal</h3>
+              <div class="card-sub">Pagamentos confirmados nos últimos 6 meses · valores ilustrativos até a API calcular (RF-DSH-03)</div>
+              <div id="chart-revenue"></div>
+            </div>
+            <div class="card card-pad">
+              <h3>Pergunte ao GymCore <span class="chip chip-lime" style="margin-left:6px;">IA simulada</span></h3>
+              <div class="card-sub">Respostas calculadas com os dados desta tela</div>
+              <div class="chat" id="chat-log" aria-live="polite"></div>
+              <div class="suggest" id="chat-suggest"></div>
+              <form class="chat-form" id="chat-form"><input type="text" id="chat-input" placeholder="Ex.: quem faltou esta semana?" aria-label="Pergunta ao assistente" autocomplete="off"><button class="btn btn-brand" type="submit" aria-label="Enviar pergunta"><i data-icon="send"></i></button></form>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="card card-pad">
+              <h3>Alunos por personal trainer</h3>
+              <div class="card-sub">Vínculos ativos · clique para ver o detalhe</div>
+              <div class="bar-list" id="chart-trainer-bars"></div>
+            </div>
+            <div class="card card-pad">
+              <h3>Matrículas por status</h3>
+              <div class="card-sub">Distribuição atual</div>
+              <div id="chart-donut"></div>
+            </div>
+            <div class="card card-pad">
+              <h3>Atividade recente</h3>
+              <div class="card-sub">Últimos eventos do histórico</div>
+              <div id="dash-recent-activity"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ALUNOS -->
+        <section class="page" id="page-alunos" aria-labelledby="h-alunos">
+          <div class="page-head">
+            <div><h1 id="h-alunos">Alunos</h1><div class="sub">Cadastro, busca e perfil consolidado. O CPF é exibido parcialmente mascarado.</div></div>
+            <div class="head-actions"><button class="btn btn-primary" onclick="openNovoAluno()"><i data-icon="plus"></i>Novo aluno</button></div>
+          </div>
+          <div class="card">
+            <div class="toolbar">
+              <div class="search-wrap"><i data-icon="search"></i><input type="search" id="aluno-search" placeholder="Nome, e-mail ou CPF" aria-label="Buscar alunos"></div>
+              <div class="filter-chips" id="filter-alunos" role="group" aria-label="Filtrar por situação da conta"></div>
+            </div>
+            <div class="table-wrap" id="tw-alunos"></div><div class="pager" id="pager-alunos"></div>
+          </div>
+        </section>
+
+        <!-- PERSONAIS -->
+        <section class="page" id="page-personais" aria-labelledby="h-personais">
+          <div class="page-head">
+            <div><h1 id="h-personais">Personal Trainers</h1><div class="sub">Profissionais cadastrados, alunos atribuídos e produtividade.</div></div>
+            <div class="head-actions"><button class="btn btn-primary" onclick="openNovoPersonal()"><i data-icon="plus"></i>Novo personal trainer</button></div>
+          </div>
+          <div class="card"><div class="table-wrap" id="tw-personais"></div><div class="pager" id="pager-personais"></div></div>
+        </section>
+
+        <!-- VINCULOS -->
+        <section class="page" id="page-vinculos" aria-labelledby="h-vinculos">
+          <div class="page-head">
+            <div><h1 id="h-vinculos">Vínculos aluno × personal</h1><div class="sub">Um aluno pode ter vários vínculos ativos. Vínculos encerrados ficam no histórico.</div></div>
+            <div class="head-actions"><button class="btn btn-primary" onclick="openNovoVinculo()"><i data-icon="plus"></i>Novo vínculo</button></div>
+          </div>
+          <div class="card"><div class="table-wrap" id="tw-vinculos"></div><div class="pager" id="pager-vinculos"></div></div>
+        </section>
+
+        <!-- FUNIL -->
+        <section class="page" id="page-funil" aria-labelledby="h-funil">
+          <div class="page-head">
+            <div><h1 id="h-funil">Funil de vendas</h1><div class="sub">Acompanhe cada interessado, da primeira mensagem à matrícula. Mova os cards entre as etapas.</div><div style="margin-top:8px;"><span class="scope-tag"><span class="scope-dot"></span>CRM · módulo de expansão (roadmap)</span></div></div>
+            <div class="head-actions"><button class="btn btn-primary" onclick="openNovoLead()"><i data-icon="plus"></i>Novo lead</button></div>
+          </div>
+          <div class="sum-grid" id="funil-metrics"></div>
+          <div class="kanban" id="kanban"></div>
+        </section>
+
+        <!-- AULAS -->
+        <section class="page" id="page-aulas" aria-labelledby="h-aulas">
+          <div class="page-head">
+            <div><h1 id="h-aulas">Aulas e agendamentos</h1><div class="sub">Grade da semana com vagas, reservas e lista de espera. Só alunos com matrícula ativa reservam.</div><div style="margin-top:8px;"><span class="scope-tag"><span class="scope-dot"></span>Módulo de expansão (roadmap)</span></div></div>
+            <div class="head-actions"><button class="btn btn-primary" onclick="openNovaAula()"><i data-icon="plus"></i>Nova aula</button></div>
+          </div>
+          <div class="day-tabs" id="class-days" role="group" aria-label="Dia da semana"></div>
+          <div id="class-list"></div>
+        </section>
+
+        <!-- ACESSO -->
+        <section class="page" id="page-acesso" aria-labelledby="h-acesso">
+          <div class="page-head">
+            <div><h1 id="h-acesso">Controle de acesso</h1><div class="sub">Catraca, biometria facial e totem ligados à situação da matrícula e do financeiro.</div><div style="margin-top:8px;"><span class="scope-tag"><span class="scope-dot"></span>Módulo de expansão (roadmap)</span></div></div>
+            <div class="head-actions"><button class="btn btn-primary" onclick="openSimularAcesso()"><i data-icon="door"></i>Simular passagem</button></div>
+          </div>
+          <div class="grid-2">
+            <div class="card card-pad"><h3>Passagens de hoje</h3><div class="card-sub" id="access-sub"></div><div id="access-feed"></div></div>
+            <div class="stack">
+              <div class="card card-pad"><h3>Regras de liberação</h3><div class="card-sub">Aplicadas a cada passagem</div><div id="access-rules"></div></div>
+              <div class="card card-pad"><h3>Dispositivos</h3><div class="card-sub">Status em tempo real (simulado)</div><div id="access-devices"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RETENCAO -->
+        <section class="page" id="page-retencao" aria-labelledby="h-retencao">
+          <div class="page-head">
+            <div><h1 id="h-retencao">Retenção</h1><div class="sub">Quem está sumindo, quem faz aniversário e como os alunos avaliam a academia. Calculado a partir dos check-ins.</div><div style="margin-top:8px;"><span class="scope-tag"><span class="scope-dot"></span>Usa dados do núcleo · tela de expansão (roadmap)</span></div></div>
+          </div>
+          <div class="kpi-grid cols-4" id="ret-kpis"></div>
+          <div class="grid-2">
+            <div class="card"><div class="card-head"><h3>Alunos em risco de evasão</h3><div class="card-sub">Dias desde o último check-in</div></div><div class="table-wrap" id="tw-risco"></div><div class="pager" id="pager-risco"></div></div>
+            <div class="stack">
+              <div class="card card-pad"><h3>Aniversariantes da semana</h3><div class="card-sub">Uma mensagem de parabéns fortalece o vínculo</div><div id="ret-bday"></div></div>
+              <div class="card card-pad"><h3>Satisfação (NPS)</h3><div class="card-sub">Pesquisa respondida pelos alunos no app</div><div id="ret-nps"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PLANOS -->
+        <section class="page" id="page-planos" aria-labelledby="h-planos">
+          <div class="page-head">
+            <div><h1 id="h-planos">Planos</h1><div class="sub">Catálogo comercial com histórico de valores. Reajustes valem só para novas matrículas.</div></div>
+            <div class="head-actions"><button class="btn btn-primary" onclick="openNovoPlano()"><i data-icon="plus"></i>Novo plano</button></div>
+          </div>
+          <div class="card"><div class="table-wrap" id="tw-planos"></div><div class="pager" id="pager-planos"></div></div>
+        </section>
+
+        <!-- MATRICULAS -->
+        <section class="page" id="page-matriculas" aria-labelledby="h-matriculas">
+          <div class="page-head">
+            <div><h1 id="h-matriculas">Matrículas</h1><div class="sub">Contratos de acesso, com assinatura digital. Cada aluno pode ter uma matrícula ativa.</div></div>
+            <div class="head-actions"><button class="btn btn-primary" onclick="openNovaMatricula()"><i data-icon="plus"></i>Nova matrícula</button></div>
+          </div>
+          <div class="card">
+            <div class="toolbar"><div class="filter-chips" id="filter-matriculas" role="group" aria-label="Filtrar por status"></div></div>
+            <div class="table-wrap" id="tw-matriculas"></div><div class="pager" id="pager-matriculas"></div>
+          </div>
+        </section>
+
+        <!-- PAGAMENTOS -->
+        <section class="page" id="page-pagamentos" aria-labelledby="h-pagamentos">
+          <div class="page-head">
+            <div><h1 id="h-pagamentos">Pagamentos</h1><div class="sub">Cobranças da academia, Pix e cartão recorrente. Confirmar o primeiro pagamento ativa a matrícula pendente.</div></div>
+          </div>
+          <div class="sum-grid" id="pag-summary"></div>
+          <div class="card">
+            <div class="toolbar"><div class="filter-chips" id="filter-pagamentos" role="group" aria-label="Filtrar por status"></div></div>
+            <div class="table-wrap" id="tw-pagamentos"></div><div class="pager" id="pager-pagamentos"></div>
+          </div>
+        </section>
+
+        <!-- CAIXA -->
+        <section class="page" id="page-caixa" aria-labelledby="h-caixa">
+          <div class="page-head">
+            <div><h1 id="h-caixa">Caixa e estoque</h1><div class="sub">Vendas de balcão, despesas do dia e alertas de reposição.</div><div style="margin-top:8px;"><span class="scope-tag"><span class="scope-dot"></span>Módulo de expansão (roadmap)</span></div></div>
+            <div class="head-actions"><button class="btn btn-secondary" onclick="openNovaDespesa()"><i data-icon="cash"></i>Registrar despesa</button><button class="btn btn-primary" onclick="openNovaVenda()"><i data-icon="bag"></i>Registrar venda</button></div>
+          </div>
+          <div class="sum-grid" id="cash-summary"></div>
+          <div id="stock-alerts"></div>
+          <div class="grid-2">
+            <div class="card"><div class="card-head"><h3>Movimentações de hoje</h3></div><div class="table-wrap" id="tw-caixa"></div><div class="pager" id="pager-caixa"></div></div>
+            <div class="card"><div class="card-head"><h3>Estoque</h3></div><div class="table-wrap" id="tw-produtos"></div><div class="pager" id="pager-produtos"></div></div>
+          </div>
+        </section>
+
+        <!-- COMUNICACAO -->
+        <section class="page" id="page-comunicacao" aria-labelledby="h-comunicacao">
+          <div class="page-head">
+            <div><h1 id="h-comunicacao">Comunicação</h1><div class="sub">Comunicados no app, automações de cobrança e retenção, modelos de mensagem e histórico de envios.</div><div style="margin-top:8px;"><span class="scope-tag"><span class="scope-dot"></span>Módulo de expansão (roadmap)</span></div></div>
+          </div>
+          <div class="card"><div class="tab-strip" id="com-tabs" role="tablist" aria-label="Seções de comunicação" style="padding:0 6px;"></div><div class="card-pad" id="com-pane"></div></div>
+        </section>
+
+        <!-- RECOMPENSAS -->
+        <section class="page" id="page-recompensas" aria-labelledby="h-recompensas">
+          <div class="page-head">
+            <div><h1 id="h-recompensas">Clube de recompensas</h1><div class="sub">Alunos acumulam pontos por frequência, avaliações e indicações, e trocam por prêmios.</div><div style="margin-top:8px;"><span class="scope-tag"><span class="scope-dot"></span>Módulo de expansão (roadmap)</span></div></div>
+            <div class="head-actions"><button class="btn btn-primary" onclick="openNovoPremio()"><i data-icon="plus"></i>Novo prêmio</button></div>
+          </div>
+          <div class="grid-2">
+            <div class="card"><div class="card-head"><h3>Catálogo de prêmios</h3></div><div class="table-wrap" id="tw-premios"></div><div class="pager" id="pager-premios"></div></div>
+            <div class="stack">
+              <div class="card card-pad"><h3>Regras de pontos</h3><div class="card-sub">Quanto cada ação vale</div><div id="rew-rules"></div></div>
+              <div class="card card-pad"><h3>Ranking de pontos</h3><div class="card-sub">Saldo atual por aluno</div><div id="rew-ranking"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EXERCICIOS -->
+        <section class="page" id="page-exercicios" aria-labelledby="h-exercicios">
+          <div class="page-head">
+            <div><h1 id="h-exercicios">Catálogo de exercícios</h1><div class="sub">Exercícios reutilizados nas prescrições. Inativar não remove dos treinos que já o usam.</div></div>
+            <div class="head-actions"><button class="btn btn-primary" onclick="openNovoExercicio()"><i data-icon="plus"></i>Novo exercício</button></div>
+          </div>
+          <div class="card">
+            <div class="toolbar">
+              <div class="search-wrap"><i data-icon="search"></i><input type="search" id="exercicio-search" placeholder="Nome ou grupo muscular" aria-label="Buscar exercícios"></div>
+              <div class="filter-chips" id="filter-exercicios" role="group" aria-label="Filtrar por status"></div>
+            </div>
+            <div class="table-wrap" id="tw-exercicios"></div><div class="pager" id="pager-exercicios"></div>
+          </div>
+        </section>
+
+        <!-- MODALIDADES -->
+        <section class="page" id="page-modalidades" aria-labelledby="h-modalidades">
+          <div class="page-head">
+            <div><h1 id="h-modalidades">Modalidades</h1><div class="sub">Catálogo usado para classificar vínculos e aulas.</div></div>
+            <div class="head-actions"><button class="btn btn-primary" onclick="openNovaModalidade()"><i data-icon="plus"></i>Nova modalidade</button></div>
+          </div>
+          <div class="card"><div class="table-wrap" id="tw-modalidades"></div><div class="pager" id="pager-modalidades"></div></div>
+        </section>
+
+        <!-- RELATORIOS -->
+        <section class="page" id="page-relatorios" aria-labelledby="h-relatorios">
+          <div class="page-head">
+            <div><h1 id="h-relatorios">Relatórios</h1><div class="sub">Escolha um relatório para ver a tabela e copiar os dados em CSV.</div><div style="margin-top:8px;"><span class="scope-tag"><span class="scope-dot"></span>Módulo de expansão (roadmap)</span></div></div>
+          </div>
+          <div class="filter-chips" id="rep-cats" role="group" aria-label="Categoria de relatório"></div>
+          <div class="grid-auto" id="rep-cards"></div>
+          <div class="card" id="rep-view" hidden></div>
+        </section>
+
+        <!-- REDE -->
+        <section class="page" id="page-rede" aria-labelledby="h-rede">
+          <div class="page-head">
+            <div><h1 id="h-rede">Rede e unidades</h1><div class="sub">Visão consolidada das unidades para comparar desempenho. Apenas a unidade Centro tem dados reais neste protótipo.</div><div style="margin-top:8px;"><span class="scope-tag"><span class="scope-dot"></span>Multiunidade · módulo de expansão (roadmap)</span></div></div>
+          </div>
+          <div class="sum-grid" id="rede-cards"></div>
+          <div class="card"><div class="table-wrap" id="tw-unidades"></div></div>
+        </section>
+
+        <!-- INTEGRACOES -->
+        <section class="page" id="page-integracoes" aria-labelledby="h-integracoes">
+          <div class="page-head">
+            <div><h1 id="h-integracoes">Integrações</h1><div class="sub">Parceiros de acesso, meios de pagamento, mensagens, hardware e saúde conectados à academia.</div><div style="margin-top:8px;"><span class="scope-tag"><span class="scope-dot"></span>Módulo de expansão (roadmap)</span></div></div>
+          </div>
+          <div class="stack" id="int-grid"></div>
+        </section>
+
+        <!-- HISTORICO -->
+        <section class="page" id="page-historico" aria-labelledby="h-historico">
+          <div class="page-head"><div><h1 id="h-historico">Histórico e auditoria</h1><div class="sub">Trilha de eventos do domínio, somente leitura.</div></div></div>
+          <div class="note-banner" style="max-width:640px;"><i data-icon="lock"></i>Eventos registrados aqui não podem ser editados nem excluídos por nenhum usuário (RF-HIS-03).</div>
+          <div class="card"><div class="table-wrap" id="tw-historico"></div><div class="pager" id="pager-historico"></div></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ PERSONAL (mobile) ================================================================ -->
+<section class="persona-view logged-out" id="view-personal">
+  <div class="mobile-stage">
+    <aside class="stage-aside" aria-label="Sobre o app do personal">
+      <div class="kicker">App mobile · Personal Trainer</div>
+      <h2>O treino sai do papel e vai para o celular.</h2>
+      <p>Rafael vê apenas os alunos vinculados a ele. Prescreve treinos com versões, registra avaliações e define metas, sem acesso a matrícula ou financeiro.</p>
+      <div class="card" id="aside-personal"></div>
+    </aside>
+    <div class="phone" id="phone-personal">
+      <div class="phone-notch"></div>
+      <div class="phone-status"><span>09:41</span><div class="icons"><i data-icon="wifi"></i><i data-icon="battery"></i></div></div>
+      <div class="login-shell login-phone" id="login-personal"></div>
+
+      <div class="phone-app">
+        <div class="mobile-page active" id="pt-page-inicio">
+          <div class="app-header">
+            <div class="row1">
+              <div><div class="greet">Personal Trainer</div><h2>Rafael Nunes</h2></div>
+              <button class="icon-btn" aria-label="Abrir notificações" onclick="openModal('sheet-pt')"><i data-icon="bell"></i><span class="notif-count" id="notif-count-pt" hidden>0</span></button>
+            </div>
+          </div>
+          <div class="app-scroll" id="pt-home"></div>
+        </div>
+
+        <div class="mobile-page" id="pt-page-alunos">
+          <div class="app-header"><h2>Meus alunos</h2><div class="helper-text" style="margin-top:2px;">Somente alunos com vínculo ativo com você</div></div>
+          <div class="app-scroll" id="pt-alunos-list"></div>
+        </div>
+
+        <div class="mobile-page" id="pt-page-treinos">
+          <div class="app-header">
+            <div class="row1"><h2>Treinos</h2><button class="btn btn-primary btn-sm" onclick="openNovaPrescricao()"><i data-icon="plus"></i>Nova</button></div>
+            <div style="margin-top:10px;"><div class="seg" role="group" aria-label="Seção de treinos"><button id="pt-seg-presc" aria-pressed="true">Prescrições</button><button id="pt-seg-cat" aria-pressed="false">Exercícios</button></div></div>
+          </div>
+          <div class="app-scroll" id="pt-treinos-list"></div>
+        </div>
+
+        <div class="mobile-page" id="pt-page-avaliacoes">
+          <div class="app-header">
+            <div class="row1"><h2>Avaliações</h2><button class="btn btn-primary btn-sm" onclick="openNovaAvaliacao()"><i data-icon="plus"></i>Nova</button></div>
+            <div class="helper-text" style="margin-top:2px;">Histórico dos seus alunos · nada é sobrescrito</div>
+          </div>
+          <div class="app-scroll" id="pt-avaliacoes-list"></div>
+        </div>
+
+        <div class="mobile-page" id="pt-page-perfil-aluno">
+          <div class="app-header">
+            <div class="row1">
+              <button class="icon-btn" aria-label="Voltar para meus alunos" onclick="ptGoTo('alunos')"><i data-icon="chevL"></i></button>
+              <h2 style="flex:1; text-align:center; font-size:19px;" id="pt-perfil-nome">Aluno</h2>
+              <span style="width:44px;"></span>
+            </div>
+          </div>
+          <div class="tab-strip" id="pt-perfil-tabs" role="tablist" aria-label="Seções do aluno" style="padding:0 6px;"></div>
+          <div class="app-scroll" id="pt-perfil-body" style="padding-top:16px;"></div>
+        </div>
+
+        <div class="mobile-page" id="pt-page-perfil">
+          <div class="app-header"><h2>Meu perfil</h2></div>
+          <div class="app-scroll">
+            <div class="mcard">
+              <div class="mcard-head"><h4>Dados profissionais</h4></div>
+              <div class="kv-list" style="grid-template-columns:1fr;">
+                <div class="kv"><span>Nome</span><b>Rafael Nunes</b></div>
+                <div class="kv"><span>CREF</span><b class="mono">012345-G/SP</b></div>
+                <div class="kv"><span>E-mail</span><b>rafael.nunes@gymcore.com</b></div>
+                <div class="kv"><span>Especialidades</span><b>Musculação, Funcional</b></div>
+              </div>
+            </div>
+            <div class="note-banner"><i data-icon="lock"></i>Seu acesso mostra apenas alunos com vínculo ativo e não inclui matrícula ou financeiro.</div>
+            <button class="btn btn-danger-ghost btn-block" onclick="logout('personal')"><i data-icon="logout"></i>Sair da conta</button>
+          </div>
+        </div>
+
+        <nav class="bottom-tabs" id="pt-tabs" aria-label="Navegação do personal">
+          <button data-pt="inicio" aria-current="page"><i data-icon="home"></i>Início</button>
+          <button data-pt="alunos"><i data-icon="users"></i>Alunos</button>
+          <button data-pt="treinos"><i data-icon="dumbbell"></i>Treinos</button>
+          <button data-pt="avaliacoes"><i data-icon="trend"></i>Avaliações</button>
+          <button data-pt="perfil"><i data-icon="user"></i>Perfil</button>
+        </nav>
+      </div>
+
+      <div class="overlay in-phone" id="sheet-pt" role="dialog" aria-modal="true" aria-labelledby="sheet-pt-title">
+        <div class="modal">
+          <div class="modal-head"><h3 id="sheet-pt-title">Notificações</h3><div style="display:flex; align-items:center; gap:2px;"><button class="btn btn-ghost btn-sm" data-markall="pt">Marcar todas</button><button class="close-x" aria-label="Fechar" data-close="sheet-pt"><i data-icon="x"></i></button></div></div>
+          <div class="modal-body" style="padding:0;"><div class="notif-list" id="notif-list-pt" style="max-height:none;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ ALUNO (mobile) ================================================================ -->
+<section class="persona-view logged-out" id="view-aluno">
+  <div class="mobile-stage">
+    <aside class="stage-aside" aria-label="Sobre o app do aluno">
+      <div class="kicker">App mobile · Aluno</div>
+      <h2>Tudo o que o aluno precisa, na palma da mão.</h2>
+      <p>Marina faz check-in, segue o treino do personal, reserva aulas, acompanha a evolução e paga a mensalidade pelo app.</p>
+      <div class="card" id="aside-aluno"></div>
+    </aside>
+    <div class="phone" id="phone-aluno">
+      <div class="phone-notch"></div>
+      <div class="phone-status"><span>09:41</span><div class="icons"><i data-icon="wifi"></i><i data-icon="battery"></i></div></div>
+      <div class="login-shell login-phone" id="login-aluno"></div>
+
+      <div class="phone-app">
+        <div class="mobile-page active" id="al-page-inicio">
+          <div class="app-header">
+            <div class="row1">
+              <div><div class="greet">Bora treinar,</div><h2>Marina Ribeiro</h2></div>
+              <button class="icon-btn" aria-label="Abrir notificações" onclick="openModal('sheet-al')"><i data-icon="bell"></i><span class="notif-count" id="notif-count-al" hidden>0</span></button>
+            </div>
+          </div>
+          <div class="app-scroll" id="al-home"></div>
+        </div>
+
+        <div class="mobile-page" id="al-page-treinos">
+          <div class="app-header"><h2>Meus treinos</h2></div>
+          <div class="app-scroll">
+            <div class="readonly-banner"><i data-icon="lock"></i>Somente leitura: seu personal trainer cria e ajusta os treinos.</div>
+            <div id="al-treinos-list"></div>
+          </div>
+        </div>
+
+        <div class="mobile-page" id="al-page-aulas">
+          <div class="app-header"><h2>Aulas</h2><div class="helper-text" style="margin-top:2px;">Reserve sua vaga ou entre na lista de espera</div></div>
+          <div class="app-scroll" id="al-aulas"></div>
+        </div>
+
+        <div class="mobile-page" id="al-page-evolucao">
+          <div class="app-header"><h2>Evolução</h2></div>
+          <div class="app-scroll" id="al-evolucao"></div>
+        </div>
+
+        <div class="mobile-page" id="al-page-conta">
+          <div class="app-header">
+            <h2>Minha conta</h2>
+            <div style="margin-top:10px;"><div class="seg" role="group" aria-label="Seção da conta"><button data-sec="fin" aria-pressed="true">Financeiro</button><button data-sec="clube" aria-pressed="false">Clube</button><button data-sec="perfil" aria-pressed="false">Perfil</button></div></div>
+          </div>
+          <div class="app-scroll" id="al-conta"></div>
+        </div>
+
+        <nav class="bottom-tabs" id="al-tabs" aria-label="Navegação do aluno">
+          <button data-al="inicio" aria-current="page"><i data-icon="home"></i>Início</button>
+          <button data-al="treinos"><i data-icon="dumbbell"></i>Treinos</button>
+          <button data-al="aulas"><i data-icon="calendar"></i>Aulas</button>
+          <button data-al="evolucao"><i data-icon="trend"></i>Evolução</button>
+          <button data-al="conta"><i data-icon="user"></i>Conta</button>
+        </nav>
+      </div>
+
+      <div class="overlay in-phone" id="sheet-al" role="dialog" aria-modal="true" aria-labelledby="sheet-al-title">
+        <div class="modal">
+          <div class="modal-head"><h3 id="sheet-al-title">Notificações</h3><div style="display:flex; align-items:center; gap:2px;"><button class="btn btn-ghost btn-sm" data-markall="al">Marcar todas</button><button class="close-x" aria-label="Fechar" data-close="sheet-al"><i data-icon="x"></i></button></div></div>
+          <div class="modal-body" style="padding:0;"><div class="notif-list" id="notif-list-al" style="max-height:none;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ DRAWERS ================================================================ -->
+<div class="drawer-overlay" id="drawer-perfil" hidden>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="pc-nome">
+    <div class="drawer-head">
+      <div class="avatar-lg" id="pc-avatar" aria-hidden="true">–</div>
+      <div class="info"><h3 id="pc-nome">–</h3><div class="meta" id="pc-meta"></div><div class="head-actions" id="pc-actions"></div></div>
+      <button class="close-x" aria-label="Fechar perfil" data-close-drawer="drawer-perfil"><i data-icon="x"></i></button>
+    </div>
+    <div class="tab-strip" id="pc-tabs" role="tablist" aria-label="Seções do perfil"></div>
+    <div class="drawer-body" id="pc-body" role="tabpanel"></div>
+  </aside>
+</div>
+
+<div class="drawer-overlay" id="drawer-personal" hidden>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="pp-nome">
+    <div class="drawer-head">
+      <div class="avatar-lg" id="pp-avatar" aria-hidden="true">–</div>
+      <div class="info"><h3 id="pp-nome">–</h3><div class="meta" id="pp-meta"></div><div class="head-actions" id="pp-actions"></div></div>
+      <button class="close-x" aria-label="Fechar detalhe" data-close-drawer="drawer-personal"><i data-icon="x"></i></button>
+    </div>
+    <div class="drawer-body" id="pp-body"></div>
+  </aside>
+</div>
+
+<!-- ================================================================ MODALS ================================================================ -->
+<div class="overlay" id="modal-missions" role="dialog" aria-modal="true" aria-labelledby="t-missions">
+  <div class="modal modal-sm">
+    <div class="modal-head"><h3 id="t-missions">Missões da demo</h3><button class="close-x" aria-label="Fechar" data-close="modal-missions"><i data-icon="x"></i></button></div>
+    <div class="modal-body">
+      <div id="missions-body"></div>
+      <div class="section-title" style="margin-top:26px;">Cenários e opções</div>
+      <label class="opt-row" for="sim-inadimplente" style="margin:0; cursor:pointer;"><span><span class="sr-t" style="display:block;">Simular aluna inadimplente</span><span class="sr-d" style="display:block; font-weight:400;">Marina fica com a mensalidade vencida. Veja o efeito no app e na catraca.</span></span><input type="checkbox" id="sim-inadimplente"></label>
+      <label class="opt-row" for="opt-kiosk" style="margin:0; cursor:pointer;"><span><span class="sr-t" style="display:block;">Modo quiosque</span><span class="sr-d" style="display:block; font-weight:400;">Para o computador do estande: após 2 minutos sem uso, a demo volta sozinha ao início.</span></span><input type="checkbox" id="opt-kiosk"></label>
+      <div class="opt-row"><span><span class="sr-t" style="display:block;">Tema</span><span class="sr-d" style="display:block;">Claro, escuro ou igual ao do aparelho</span></span><div class="seg" id="opt-theme" role="group" aria-label="Tema"><button data-theme-opt="auto">Auto</button><button data-theme-opt="light">Claro</button><button data-theme-opt="dark">Escuro</button></div></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-secondary" id="ms-reset"><i data-icon="refresh"></i>Reiniciar demo</button><button class="btn btn-primary" data-close="modal-missions">Continuar explorando</button></div>
+  </div>
+</div>
+
+<div id="kiosk-warn" role="alertdialog" aria-modal="true" aria-labelledby="kw-title">
+  <div class="modal">
+    <h3 id="kw-title">Ainda está por aí?</h3>
+    <div class="big-num" id="kw-count">15</div>
+    <p style="color:var(--ink-muted);">Sem atividade há um tempo. A demonstração volta ao início para o próximo visitante.</p>
+    <button class="btn btn-primary btn-block" id="kw-stay" style="margin-top:18px;">Continuar explorando</button>
+  </div>
+</div>
+
+<div class="overlay" id="modal-confirm" role="alertdialog" aria-modal="true" aria-labelledby="cf-title">
+  <div class="modal modal-sm">
+    <div class="modal-head"><h3 id="cf-title">Confirmar</h3><button class="close-x" aria-label="Fechar" data-close="modal-confirm"><i data-icon="x"></i></button></div>
+    <div class="modal-body"><div id="cf-body"></div><div class="field" id="cf-field" hidden style="margin-top:16px;"><label id="cf-field-label" for="cf-input">Data</label><input type="date" id="cf-input"></div></div>
+    <div class="modal-foot"><button class="btn btn-secondary" data-close="modal-confirm">Cancelar</button><button class="btn btn-primary" id="cf-ok">Confirmar</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="modal-form" role="dialog" aria-modal="true" aria-labelledby="fm-title">
+  <div class="modal">
+    <div class="modal-head"><h3 id="fm-title">Formulário</h3><button class="close-x" aria-label="Fechar" data-close="modal-form"><i data-icon="x"></i></button></div>
+    <div class="modal-body" id="fm-body"></div>
+    <div class="modal-foot"><button class="btn btn-secondary" data-close="modal-form">Cancelar</button><button class="btn btn-primary" id="fm-ok">Salvar</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="modal-info" role="dialog" aria-modal="true" aria-labelledby="in-title">
+  <div class="modal">
+    <div class="modal-head"><h3 id="in-title">Detalhe</h3><button class="close-x" aria-label="Fechar" data-close="modal-info"><i data-icon="x"></i></button></div>
+    <div class="modal-body" id="in-body"></div>
+    <div class="modal-foot"><button class="btn btn-secondary" data-close="modal-info">Fechar</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="modal-novo-aluno" role="dialog" aria-modal="true" aria-labelledby="t-novo-aluno">
+  <div class="modal">
+    <div class="modal-head"><h3 id="t-novo-aluno">Novo aluno</h3><button class="close-x" aria-label="Fechar" data-close="modal-novo-aluno"><i data-icon="x"></i></button></div>
+    <div class="modal-body">
+      <div class="field"><label for="na-nome">Nome completo</label><input type="text" id="na-nome" placeholder="Ex.: Beatriz Souza Lima" autocomplete="off"></div>
+      <div class="field-row">
+        <div class="field"><label for="na-cpf">CPF</label><input type="text" id="na-cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14" autocomplete="off"></div>
+        <div class="field"><label for="na-nascimento">Data de nascimento</label><input type="date" id="na-nascimento"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="na-email">E-mail</label><input type="email" id="na-email" placeholder="nome@email.com" autocomplete="off"></div>
+        <div class="field"><label for="na-telefone">Telefone</label><input type="tel" id="na-telefone" inputmode="tel" placeholder="(11) 90000-0000" maxlength="15" autocomplete="off"></div>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-secondary" data-close="modal-novo-aluno">Cancelar</button><button class="btn btn-primary" onclick="submitNovoAluno()">Cadastrar aluno</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="modal-novo-personal" role="dialog" aria-modal="true" aria-labelledby="t-novo-personal">
+  <div class="modal">
+    <div class="modal-head"><h3 id="t-novo-personal">Novo personal trainer</h3><button class="close-x" aria-label="Fechar" data-close="modal-novo-personal"><i data-icon="x"></i></button></div>
+    <div class="modal-body">
+      <div class="field"><label for="np-nome">Nome completo</label><input type="text" id="np-nome" placeholder="Ex.: João Pedro Alves" autocomplete="off"></div>
+      <div class="field-row">
+        <div class="field"><label for="np-cref">CREF (obrigatório)</label><input type="text" id="np-cref" placeholder="000000-G/SP" autocomplete="off"></div>
+        <div class="field"><label for="np-email">E-mail</label><input type="email" id="np-email" placeholder="nome@email.com" autocomplete="off"></div>
+      </div>
+      <div class="field"><label for="np-especialidades">Especialidades</label><input type="text" id="np-especialidades" placeholder="Ex.: Musculação, Funcional" autocomplete="off"><div class="helper-text">Separe por vírgula.</div></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-secondary" data-close="modal-novo-personal">Cancelar</button><button class="btn btn-primary" onclick="submitNovoPersonal()">Cadastrar personal</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="modal-novo-vinculo" role="dialog" aria-modal="true" aria-labelledby="t-novo-vinculo">
+  <div class="modal">
+    <div class="modal-head"><h3 id="t-novo-vinculo">Novo vínculo</h3><button class="close-x" aria-label="Fechar" data-close="modal-novo-vinculo"><i data-icon="x"></i></button></div>
+    <div class="modal-body">
+      <div class="field"><label for="nv-aluno">Aluno</label><select id="nv-aluno"></select></div>
+      <div id="nv-info" class="helper-box info" hidden></div>
+      <div class="field"><label for="nv-personal">Personal trainer</label><select id="nv-personal"></select></div>
+      <div class="field-row">
+        <div class="field"><label for="nv-modalidade">Modalidade</label><select id="nv-modalidade"></select></div>
+        <div class="field"><label for="nv-inicio">Data de início</label><input type="date" id="nv-inicio"></div>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-secondary" data-close="modal-novo-vinculo">Cancelar</button><button class="btn btn-primary" onclick="submitNovoVinculo()">Criar vínculo</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="modal-novo-plano" role="dialog" aria-modal="true" aria-labelledby="t-novo-plano">
+  <div class="modal">
+    <div class="modal-head"><h3 id="t-novo-plano">Novo plano</h3><button class="close-x" aria-label="Fechar" data-close="modal-novo-plano"><i data-icon="x"></i></button></div>
+    <div class="modal-body">
+      <div class="field"><label for="npl-nome">Nome do plano</label><input type="text" id="npl-nome" placeholder="Ex.: Semestral Vip" autocomplete="off"></div>
+      <div class="field-row">
+        <div class="field"><label for="npl-duracao">Duração (dias)</label><input type="number" id="npl-duracao" placeholder="180" min="1" step="1"></div>
+        <div class="field"><label for="npl-valor">Valor (R$)</label><input type="number" id="npl-valor" placeholder="299,90" step="0.01" min="0"></div>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-secondary" data-close="modal-novo-plano">Cancelar</button><button class="btn btn-primary" onclick="submitNovoPlano()">Cadastrar plano</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="modal-nova-matricula" role="dialog" aria-modal="true" aria-labelledby="t-nova-matricula">
+  <div class="modal">
+    <div class="modal-head"><h3 id="t-nova-matricula">Nova matrícula</h3><button class="close-x" aria-label="Fechar" data-close="modal-nova-matricula"><i data-icon="x"></i></button></div>
+    <div class="modal-body">
+      <div class="field"><label for="mt-aluno">Aluno</label><select id="mt-aluno"></select></div>
+      <div class="field"><label for="mt-plano">Plano (somente ativos)</label><select id="mt-plano"></select></div>
+      <div class="field"><label for="mt-inicio">Data de início</label><input type="date" id="mt-inicio"></div>
+      <div class="helper-box" id="mt-resumo" hidden></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-secondary" data-close="modal-nova-matricula">Cancelar</button><button class="btn btn-primary" onclick="submitNovaMatricula()">Criar matrícula</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="modal-novo-exercicio" role="dialog" aria-modal="true" aria-labelledby="t-novo-exercicio">
+  <div class="modal">
+    <div class="modal-head"><h3 id="t-novo-exercicio">Novo exercício</h3><button class="close-x" aria-label="Fechar" data-close="modal-novo-exercicio"><i data-icon="x"></i></button></div>
+    <div class="modal-body">
+      <div class="field"><label for="ne-nome">Nome</label><input type="text" id="ne-nome" placeholder="Ex.: Remada baixa" autocomplete="off"></div>
+      <div class="field"><label for="ne-grupo">Grupo muscular</label><select id="ne-grupo"></select></div>
+      <div class="field"><label for="ne-desc">Descrição</label><textarea id="ne-desc" placeholder="Como executar o movimento"></textarea></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-secondary" data-close="modal-novo-exercicio">Cancelar</button><button class="btn btn-primary" onclick="submitNovoExercicio()">Cadastrar exercício</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="modal-nova-modalidade" role="dialog" aria-modal="true" aria-labelledby="t-nova-modalidade">
+  <div class="modal modal-sm">
+    <div class="modal-head"><h3 id="t-nova-modalidade">Nova modalidade</h3><button class="close-x" aria-label="Fechar" data-close="modal-nova-modalidade"><i data-icon="x"></i></button></div>
+    <div class="modal-body"><div class="field"><label for="nmd-nome">Nome da modalidade</label><input type="text" id="nmd-nome" placeholder="Ex.: Jiu-jitsu" autocomplete="off"></div></div>
+    <div class="modal-foot"><button class="btn btn-secondary" data-close="modal-nova-modalidade">Cancelar</button><button class="btn btn-primary" onclick="submitNovaModalidade()">Cadastrar modalidade</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="modal-checkout" role="dialog" aria-modal="true" aria-labelledby="t-checkout">
+  <div class="modal">
+    <div class="modal-head"><h3 id="t-checkout">Confirmar pagamento</h3><button class="close-x" aria-label="Fechar" data-close="modal-checkout"><i data-icon="x"></i></button></div>
+    <div class="modal-body">
+      <div class="note-banner"><i data-icon="info"></i>Checkout simulado: nenhum meio de pagamento real está integrado a este protótipo.</div>
+      <div class="kv-list">
+        <div class="kv"><span>Aluno</span><b id="co-aluno">–</b></div>
+        <div class="kv"><span>Referente a</span><b id="co-ref">–</b></div>
+        <div class="kv"><span>Vencimento</span><b id="co-venc" class="mono">–</b></div>
+        <div class="kv"><span>Valor</span><b id="co-valor" class="mono">–</b></div>
+      </div>
+      <div class="section-title" style="margin-top:18px;">Forma de pagamento</div>
+      <div class="seg" id="co-method" role="group" aria-label="Forma de pagamento"><button data-m="Pix" aria-pressed="true">Pix</button><button data-m="Cartão" aria-pressed="false">Cartão salvo</button></div>
+      <div id="co-method-body" style="margin-top:12px;"></div>
+      <div class="switch-row" id="co-rec-row" style="margin-top:6px;"><div><div class="sr-t">Cobrança automática</div><div class="sr-d" id="co-rec-desc">Cobrar as próximas mensalidades sem precisar pagar manualmente.</div></div><button class="switch" id="co-rec" role="switch" aria-checked="false" aria-label="Ativar cobrança automática"></button></div>
+      <div class="helper-box info" id="co-efeito" style="margin-top:12px;" hidden></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-secondary" data-close="modal-checkout">Cancelar</button><button class="btn btn-primary" id="co-confirm-btn"><i data-icon="check"></i>Confirmar pagamento</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="modal-nova-prescricao" role="dialog" aria-modal="true" aria-labelledby="t-nova-prescricao">
+  <div class="modal modal-lg">
+    <div class="modal-head"><h3 id="t-nova-prescricao">Nova prescrição de treino</h3><button class="close-x" aria-label="Fechar" data-close="modal-nova-prescricao"><i data-icon="x"></i></button></div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field"><label for="pr-aluno">Aluno sob sua responsabilidade</label><select id="pr-aluno"></select></div>
+        <div class="field"><label for="pr-nome">Nome do treino</label><input type="text" id="pr-nome" placeholder="Ex.: Treino B — Força" autocomplete="off"></div>
+      </div>
+      <div class="helper-box info" id="pr-versao-info"></div>
+      <div class="field-row">
+        <div class="field"><label for="pr-modelo">Modelo por objetivo</label><select id="pr-modelo"></select></div>
+        <div class="field"><label>&nbsp;</label><button type="button" class="btn btn-brand btn-block" id="pr-ia-btn"><i data-icon="sparkle"></i>Sugerir com IA</button></div>
+      </div>
+      <div class="helper-box ai" id="pr-ia-note" hidden></div>
+      <div class="section-title" style="margin-top:6px;">Exercícios</div>
+      <div id="pr-rows"></div>
+      <div class="field-error" id="pr-rows-err" role="alert" hidden></div>
+      <button class="btn btn-secondary btn-sm" onclick="addExerciseRow()" style="margin-top:6px;"><i data-icon="plus"></i>Adicionar exercício</button>
+    </div>
+    <div class="modal-foot"><button class="btn btn-secondary" data-close="modal-nova-prescricao">Cancelar</button><button class="btn btn-primary" onclick="submitNovaPrescricao()">Salvar prescrição</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="modal-nova-avaliacao" role="dialog" aria-modal="true" aria-labelledby="t-nova-avaliacao">
+  <div class="modal">
+    <div class="modal-head"><h3 id="t-nova-avaliacao">Registrar avaliação física</h3><button class="close-x" aria-label="Fechar" data-close="modal-nova-avaliacao"><i data-icon="x"></i></button></div>
+    <div class="modal-body">
+      <div class="field"><label for="av-aluno">Aluno</label><select id="av-aluno"></select></div>
+      <button type="button" class="btn btn-secondary btn-block" id="av-balanca" style="margin-bottom:14px;"><i data-icon="scale"></i>Importar da balança de bioimpedância</button>
+      <div class="field-row">
+        <div class="field"><label for="av-peso">Peso (kg)</label><input type="number" id="av-peso" step="0.1" min="0" placeholder="72,5"></div>
+        <div class="field"><label for="av-altura">Altura (m)</label><input type="number" id="av-altura" step="0.01" min="0" placeholder="1,70"></div>
+      </div>
+      <div class="helper-box" id="av-imc-preview" hidden></div>
+      <div class="field-row">
+        <div class="field"><label for="av-gordura">Gordura corporal (%)</label><input type="number" id="av-gordura" step="0.1" min="0" placeholder="24,5"></div>
+        <div class="field"><label for="av-massa">Massa muscular (kg)</label><input type="number" id="av-massa" step="0.1" min="0" placeholder="28,0"></div>
+      </div>
+      <div class="section-title" style="margin-top:6px;">Medidas corporais (cm) · opcionais</div>
+      <div class="field-row">
+        <div class="field"><label for="av-cintura">Cintura</label><input type="number" id="av-cintura" step="0.5" min="0"></div>
+        <div class="field"><label for="av-quadril">Quadril</label><input type="number" id="av-quadril" step="0.5" min="0"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="av-braco">Braço</label><input type="number" id="av-braco" step="0.5" min="0"></div>
+        <div class="field"><label for="av-coxa">Coxa</label><input type="number" id="av-coxa" step="0.5" min="0"></div>
+      </div>
+      <div class="field"><label for="av-foto">Foto de evolução (opcional)</label><input type="file" id="av-foto" accept="image/*"><img id="av-foto-prev" alt="Pré-visualização da foto de evolução" hidden style="margin-top:8px;max-height:110px;border-radius:10px;"></div>
+      <div class="field"><label for="av-obs">Observações</label><textarea id="av-obs" placeholder="Observações da avaliação"></textarea></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-secondary" data-close="modal-nova-avaliacao">Cancelar</button><button class="btn btn-primary" onclick="submitNovaAvaliacao()">Salvar avaliação</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="modal-nova-meta" role="dialog" aria-modal="true" aria-labelledby="t-nova-meta">
+  <div class="modal">
+    <div class="modal-head"><h3 id="t-nova-meta">Cadastrar meta física</h3><button class="close-x" aria-label="Fechar" data-close="modal-nova-meta"><i data-icon="x"></i></button></div>
+    <div class="modal-body">
+      <div class="field"><label for="mg-aluno">Aluno</label><select id="mg-aluno"></select></div>
+      <div class="field"><label for="mg-metrica">Métrica</label><select id="mg-metrica"></select></div>
+      <div class="helper-box" id="mg-ref" hidden></div>
+      <div class="field-row">
+        <div class="field"><label for="mg-inicial">Valor inicial</label><input type="number" id="mg-inicial" step="0.1"></div>
+        <div class="field"><label for="mg-alvo">Valor alvo</label><input type="number" id="mg-alvo" step="0.1"></div>
+      </div>
+      <div class="field"><label for="mg-data">Data alvo</label><input type="date" id="mg-data"><div class="helper-text">O progresso é calculado a partir da avaliação física mais recente.</div></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-secondary" data-close="modal-nova-meta">Cancelar</button><button class="btn btn-primary" onclick="submitNovaMeta()">Cadastrar meta</button></div>
+  </div>
+</div>
+
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/data-modules.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/admin-profile.js"></script>
+<script src="js/admin-modules.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/personal.js"></script>
+<script src="js/aluno.js"></script>
+<script src="js/session.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

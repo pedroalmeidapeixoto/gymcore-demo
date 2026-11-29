@@ -1,0 +1,21 @@
+{
+  "name": "gymcore-demo",
+  "version": "6.0.0",
+  "private": true,
+  "description": "GymCore — clickable demo of the gym management system (admin, personal trainer and student personas).",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "bundle": "node scripts/bundle.mjs",
+    "test": "npm run check && playwright test",
+    "test:desktop": "playwright test --project=desktop",
+    "test:mobile": "playwright test --project=mobile",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
